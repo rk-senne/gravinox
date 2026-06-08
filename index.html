@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravinox — Dashboard</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="bg-background text-text min-h-screen flex font-sans">
+  <aside class="w-[var(--spacing-sidebar)] bg-surface border-r border-border flex flex-col fixed top-0 left-0 bottom-0 z-20">
+    <div class="px-6 py-5 border-b border-border">
+      <h1 class="text-xl font-bold text-primary-600 tracking-tight">Gravinox</h1>
+      <span class="text-xs text-text-muted">Content Management</span>
+    </div>
+    <nav class="flex-1 py-4">
+      <a href="index.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-primary-600 bg-primary-50 text-primary-700">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="pages.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-transparent text-text-muted hover:bg-background hover:text-text transition-colors">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Pages
+      </a>
+      <a href="builder.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-transparent text-text-muted hover:bg-background hover:text-text transition-colors">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        Page Builder
+      </a>
+      <a href="media.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-transparent text-text-muted hover:bg-background hover:text-text transition-colors">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Media
+      </a>
+      <a href="menu.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-transparent text-text-muted hover:bg-background hover:text-text transition-colors">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        Menu
+      </a>
+      <a href="settings.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-transparent text-text-muted hover:bg-background hover:text-text transition-colors">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="px-6 py-4 border-t border-border">
+      <button onclick="toggleTheme()" class="text-xs text-text-muted hover:text-text cursor-pointer">Toggle Theme</button>
+    </div>
+  </aside>
+
+  <div class="ml-[var(--spacing-sidebar)] flex-1 min-h-screen flex flex-col">
+    <header class="flex items-center justify-between px-8 py-4 bg-surface border-b border-border">
+      <h2 class="text-lg font-semibold">Dashboard</h2>
+      <button class="bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors cursor-pointer" onclick="location.href='builder.html'">+ New Page</button>
+    </header>
+
+    <div class="flex-1 p-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-surface border border-border rounded-xl p-6 shadow-xs text-center">
+          <div class="text-3xl font-bold text-primary-600">0</div>
+          <div class="text-xs text-text-muted mt-1">Total Pages</div>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-6 shadow-xs text-center">
+          <div class="text-3xl font-bold text-success">0</div>
+          <div class="text-xs text-text-muted mt-1">Published</div>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-6 shadow-xs text-center">
+          <div class="text-3xl font-bold text-warning">0</div>
+          <div class="text-xs text-text-muted mt-1">Drafts</div>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-border rounded-xl p-6 shadow-xs">
+        <h3 class="text-sm font-semibold mb-2">Recent Pages</h3>
+        <p class="text-sm text-text-muted">No pages yet. Click "+ New Page" to get started with the page builder.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

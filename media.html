@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravinox — Media</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h1>Gravinox</h1>
+      <span>Content Management</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html">
+        <svg class="icon"><use href="icons.svg#dashboard"/></svg>
+        Dashboard
+      </a>
+      <a href="pages.html">
+        <svg class="icon"><use href="icons.svg#pages"/></svg>
+        Pages
+      </a>
+      <a href="builder.html">
+        <svg class="icon"><use href="icons.svg#builder"/></svg>
+        Page Builder
+      </a>
+      <a href="media.html" class="active">
+        <svg class="icon"><use href="icons.svg#media"/></svg>
+        Media
+      </a>
+      <a href="menu.html">
+        <svg class="icon"><use href="icons.svg#menu"/></svg>
+        Menu
+      </a>
+      <a href="settings.html">
+        <svg class="icon"><use href="icons.svg#settings"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn" onclick="toggleTheme()">Toggle Theme</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h2>Media Library</h2>
+      <div class="topbar-actions">
+        <button class="btn btn-primary">Upload</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="card">
+        <h3>Media Assets</h3>
+        <p>No media uploaded yet. Upload images and files to use in your pages.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

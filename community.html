@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravinox — Posts</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="bg-[#1a1a2e] text-[#e8e8e8] min-h-screen font-sans">
+
+  <!-- Sidebar (desktop only) -->
+  <aside id="sidebar" class="hidden lg:flex w-60 bg-[#16213e] border-r border-[#2a2a4a] flex-col fixed top-0 left-0 bottom-0 z-20">
+    <div class="px-5 py-4 border-b border-[#2a2a4a] flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg bg-[#6c5ce7] flex items-center justify-center text-white text-xs font-bold">C</div>
+      <span class="text-sm font-semibold">Constructor X</span>
+    </div>
+    <nav class="flex-1 py-3 text-sm overflow-y-auto">
+      <div class="px-4 py-1.5 text-[10px] text-[#a0a0b0] uppercase tracking-wider">Navigate</div>
+      <a href="#" class="flex items-center gap-3 px-5 py-2 bg-[#6c5ce7]/10 text-[#a29bfe] border-l-3 border-[#6c5ce7] font-medium">Dashboard</a>
+      <a href="#" class="flex items-center gap-3 px-5 py-2 text-[#a0a0b0] hover:text-white">Users <span class="ml-auto text-[10px] bg-[#2a2a4a] px-1.5 rounded">345</span></a>
+      <a href="#" class="flex items-center gap-3 px-5 py-2 text-[#a0a0b0] hover:text-white">Pages <span class="ml-auto text-[10px] bg-[#2a2a4a] px-1.5 rounded">567</span></a>
+      <a href="#" class="flex items-center gap-3 px-5 py-2 text-[#a0a0b0] hover:text-white">Media Files <span class="ml-auto text-[10px] bg-[#2a2a4a] px-1.5 rounded">321</span></a>
+      <a href="#" class="flex items-center gap-3 px-5 py-2 text-white font-medium">Posts <span class="ml-auto text-[10px] bg-[#2a2a4a] px-1.5 rounded">1</span></a>
+      <a href="#" class="flex items-center gap-3 px-5 py-2 text-[#a0a0b0] hover:text-white">Tags</a>
+      <a href="#" class="flex items-center gap-3 px-5 py-2 text-[#a0a0b0] hover:text-white">Categories</a>
+      <a href="#" class="flex items-center gap-3 px-5 py-2 text-[#a0a0b0] hover:text-white">Comments</a>
+      <div class="px-4 py-1.5 mt-3 text-[10px] text-[#a0a0b0] uppercase tracking-wider">Links</div>
+      <a href="#" class="block px-5 py-1 text-[#a0a0b0] hover:text-white">About Service</a>
+      <a href="#" class="block px-5 py-1 text-[#a0a0b0] hover:text-white">Copyright</a>
+      <a href="#" class="block px-5 py-1 text-[#a0a0b0] hover:text-white">Contact us</a>
+      <a href="#" class="block px-5 py-1 text-[#a0a0b0] hover:text-white">Author</a>
+      <a href="#" class="block px-5 py-1 text-[#a0a0b0] hover:text-white">Rules and safety</a>
+      <a href="#" class="block px-5 py-1 text-[#a0a0b0] hover:text-white">New features</a>
+    </nav>
+    <div class="border-t border-[#2a2a4a] py-3 px-5 text-xs text-[#a0a0b0] space-y-1.5">
+      <a href="#" class="block hover:text-white">Settings</a>
+      <a href="#" class="block hover:text-white">Language</a>
+      <a href="#" class="block hover:text-white">Night Mode</a>
+      <a href="#" class="block hover:text-white">Learn</a>
+      <a href="#" class="block hover:text-white">Help Center</a>
+      <a href="#" class="block hover:text-white">Support</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="lg:ml-60 flex-1 min-h-screen flex flex-col">
+    <!-- Top bar -->
+    <header class="flex items-center justify-between px-4 md:px-6 py-3 bg-[#16213e] border-b border-[#2a2a4a]">
+      <div class="flex items-center gap-4">
+        <div class="lg:hidden flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-[#6c5ce7] flex items-center justify-center text-white text-xs font-bold">C</div>
+          <span class="text-sm font-semibold hidden sm:inline">Constructor X</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-4 text-sm text-[#a0a0b0]">
+          <a href="#" class="hover:text-white">Dashboard</a>
+          <a href="#" class="hover:text-white">News</a>
+          <a href="#" class="hover:text-white">Support</a>
+          <a href="#" class="hover:text-white">More</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="text-[#a0a0b0] hover:text-white"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        <button class="text-[#a0a0b0] hover:text-white"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></button>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-purple-500"></div>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-teal-500 hidden sm:block"></div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="px-4 md:px-6 py-2 text-xs text-[#a0a0b0] flex items-center gap-2 border-b border-[#2a2a4a] bg-[#16213e]">
+      <span>Dashboard</span><span>›</span><span class="text-white">Posts</span>
+      <div class="ml-auto hidden sm:flex items-center gap-3">
+        <a href="#" class="hover:text-white">Help Chat</a>
+        <a href="#" class="hover:text-white">Docs</a>
+        <a href="#" class="hover:text-white">Print</a>
+      </div>
+    </div>
+
+    <!-- Posts Header -->
+    <div class="px-4 md:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <h1 class="text-lg font-semibold">Posts</h1>
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex text-xs">
+          <button class="px-3 py-1.5 bg-[#6c5ce7] text-white rounded-l-md font-medium">All</button>
+          <button class="px-3 py-1.5 bg-[#2a2a4a] text-[#a0a0b0] hover:text-white">Published</button>
+          <button class="px-3 py-1.5 bg-[#2a2a4a] text-[#a0a0b0] hover:text-white">Drafts</button>
+          <button class="px-3 py-1.5 bg-[#2a2a4a] text-[#a0a0b0] rounded-r-md hover:text-white">Discontinued</button>
+        </div>
+        <button class="px-4 py-1.5 bg-[#6c5ce7] text-white rounded-full text-xs font-medium hover:bg-[#a29bfe]">+ Add Post</button>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="px-4 md:px-6 py-2 flex items-center justify-between border-y border-[#2a2a4a] text-xs text-[#a0a0b0]">
+      <label class="flex items-center gap-1.5 cursor-pointer">
+        <input type="checkbox" class="w-3.5 h-3.5 rounded border-[#2a2a4a] bg-[#1a1a2e] accent-[#6c5ce7]">
+        <span>Select All</span>
+      </label>
+      <div class="flex items-center gap-3">
+        <button class="hidden sm:inline hover:text-white">Edit</button>
+        <button class="hidden sm:inline hover:text-white">Delete</button>
+        <button class="hover:text-white">Search</button>
+        <button class="hidden sm:inline hover:text-white">Publish</button>
+        <button class="hidden sm:inline hover:text-white">Draft</button>
+        <button class="hidden sm:inline hover:text-white">Archive</button>
+        <span class="border-l border-[#2a2a4a] h-4"></span>
+        <button class="hover:text-white">▦</button>
+        <button class="hover:text-white">☰</button>
+      </div>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="flex-1 p-4 md:p-6">
+      <div id="posts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="px-4 md:px-6 py-4 flex items-center justify-center gap-2 text-xs">
+      <button class="w-7 h-7 rounded bg-[#2a2a4a] text-[#a0a0b0] hover:text-white">‹</button>
+      <button class="w-7 h-7 rounded bg-[#6c5ce7] text-white">1</button>
+      <button class="w-7 h-7 rounded bg-[#2a2a4a] text-[#a0a0b0] hover:text-white">2</button>
+      <button class="w-7 h-7 rounded bg-[#2a2a4a] text-[#a0a0b0] hover:text-white">3</button>
+      <span class="text-[#a0a0b0]">…</span>
+      <button class="w-7 h-7 rounded bg-[#2a2a4a] text-[#a0a0b0] hover:text-white">21</button>
+      <button class="w-7 h-7 rounded bg-[#2a2a4a] text-[#a0a0b0] hover:text-white">›</button>
+    </div>
+
+    <!-- Load More (mobile) -->
+    <div class="px-4 pb-4 sm:hidden">
+      <button class="w-full py-2 border border-[#2a2a4a] rounded-full text-xs text-[#a0a0b0] hover:text-white">Load More</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="px-4 md:px-6 py-4 border-t border-[#2a2a4a] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#a0a0b0]">
+      <span>© 2078 Constructor Global Inc.</span>
+      <div class="flex items-center gap-3">
+        <a href="#" class="hover:text-white">𝕏</a>
+        <a href="#" class="hover:text-white">◻</a>
+        <a href="#" class="hover:text-white">◎</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-2 py-1 border border-[#2a2a4a] rounded">English Language ▾</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  const posts = [
+    { title: 'Make Money Online', img: 'https://picsum.photos/seed/p1/400/250' },
+    { title: '8 Powerful Tips To Creating', img: 'https://picsum.photos/seed/p2/400/250' },
+    { title: 'New Post Now', img: 'https://picsum.photos/seed/p3/400/250' },
+    { title: 'Vinyl Banners With Its', img: 'https://picsum.photos/seed/p4/400/250' },
+    { title: 'What If They Let You Run', img: 'https://picsum.photos/seed/p5/400/250' },
+    { title: 'Contextual Advertising', img: 'https://picsum.photos/seed/p6/400/250' },
+    { title: 'The Amazing Hubble', img: 'https://picsum.photos/seed/p7/400/250' },
+    { title: 'Low Cost Advertising', img: 'https://picsum.photos/seed/p8/400/250' },
+    { title: 'Radio Astronomy', img: 'https://picsum.photos/seed/p9/400/250' },
+    { title: 'Party Jokes Starting', img: 'https://picsum.photos/seed/p10/400/250' },
+    { title: 'Mind Power The Ultimate', img: 'https://picsum.photos/seed/p11/400/250' },
+    { title: 'New Post Now', img: 'https://picsum.photos/seed/p12/400/250' },
+  ];
+  const grid = document.getElementById('posts-grid');
+  posts.forEach(p => {
+    grid.insertAdjacentHTML('beforeend', `
+      <div class="bg-[#16213e] border border-[#2a2a4a] rounded-lg overflow-hidden group">
+        <div class="relative">
+          <img src="${p.img}" alt="${p.title}" class="w-full h-36 object-cover" loading="lazy">
+          <div class="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="w-6 h-6 bg-[#1a1a2e]/80 rounded flex items-center justify-center text-[10px] text-white">✎</button>
+            <button class="w-6 h-6 bg-[#1a1a2e]/80 rounded flex items-center justify-center text-[10px] text-white">🗑</button>
+            <button class="w-6 h-6 bg-[#1a1a2e]/80 rounded flex items-center justify-center text-[10px] text-white">👁</button>
+          </div>
+        </div>
+        <div class="p-3">
+          <h3 class="text-sm font-medium truncate">${p.title}</h3>
+          <div class="flex items-center justify-between mt-1 text-[10px] text-[#a0a0b0]">
+            <span>Gerald Andrews</span>
+            <span>11.12.2078</span>
+          </div>
+        </div>
+      </div>
+    `);
+  });
+  </script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

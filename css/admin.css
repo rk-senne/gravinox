@@ -1,0 +1,70 @@
+/* Gravinox CMS — Admin Layout */
+:root {
+  --gx-primary: #6c5ce7;
+  --gx-primary-light: #a29bfe;
+  --gx-accent: #00cec9;
+  --gx-bg: #f8f9fa;
+  --gx-surface: #ffffff;
+  --gx-border: #e9ecef;
+  --gx-text: #212529;
+  --gx-text-muted: #6c757d;
+  --gx-sidebar-width: 240px;
+  --gx-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --gx-radius: 8px;
+  --gx-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+[data-theme="dark"] {
+  --gx-bg: #1a1a2e;
+  --gx-surface: #16213e;
+  --gx-border: #2a2a4a;
+  --gx-text: #e8e8e8;
+  --gx-text-muted: #a0a0b0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--gx-font); background: var(--gx-bg); color: var(--gx-text); min-height: 100vh; display: flex; }
+
+/* Sidebar */
+.sidebar { width: var(--gx-sidebar-width); background: var(--gx-surface); border-right: 1px solid var(--gx-border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 20; }
+.sidebar-brand { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--gx-border); }
+.sidebar-brand h1 { font-size: 1.4rem; font-weight: 700; color: var(--gx-primary); letter-spacing: -0.5px; }
+.sidebar-brand span { font-size: 0.7rem; color: var(--gx-text-muted); }
+.sidebar-nav { flex: 1; padding: 1rem 0; list-style: none; }
+.sidebar-nav a { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 1.5rem; text-decoration: none; color: var(--gx-text-muted); font-size: 0.85rem; font-weight: 500; border-left: 3px solid transparent; transition: all 0.15s ease; }
+.sidebar-nav a:hover { background: var(--gx-bg); color: var(--gx-text); }
+.sidebar-nav a.active { background: color-mix(in srgb, var(--gx-primary) 8%, transparent); color: var(--gx-primary); border-left-color: var(--gx-primary); font-weight: 600; }
+.sidebar-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--gx-border); font-size: 0.75rem; color: var(--gx-text-muted); }
+
+/* Main */
+.main { margin-left: var(--gx-sidebar-width); flex: 1; min-height: 100vh; display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background: var(--gx-surface); border-bottom: 1px solid var(--gx-border); }
+.topbar h2 { font-size: 1.1rem; font-weight: 600; }
+.topbar-actions { display: flex; gap: 0.5rem; }
+.btn { padding: 0.5rem 1rem; border-radius: var(--gx-radius); border: 1px solid var(--gx-border); background: var(--gx-surface); color: var(--gx-text); font-size: 0.8rem; cursor: pointer; transition: all 0.15s; }
+.btn:hover { border-color: var(--gx-primary); color: var(--gx-primary); }
+.btn-primary { background: var(--gx-primary); color: #fff; border-color: var(--gx-primary); }
+.btn-primary:hover { background: var(--gx-primary-light); }
+
+/* Content */
+.content { flex: 1; padding: 2rem; }
+
+/* Cards */
+.card { background: var(--gx-surface); border: 1px solid var(--gx-border); border-radius: var(--gx-radius); padding: 1.5rem; box-shadow: var(--gx-shadow); }
+.card h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+.card p { font-size: 0.8rem; color: var(--gx-text-muted); }
+
+/* Grid */
+.grid { display: grid; gap: 1.5rem; }
+.grid-2 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+
+/* Page builder placeholder */
+.builder-placeholder { display: flex; align-items: center; justify-content: center; min-height: 60vh; border: 2px dashed var(--gx-border); border-radius: var(--gx-radius); color: var(--gx-text-muted); font-size: 0.9rem; text-align: center; }
+
+/* Stats */
+.stat-card { text-align: center; }
+.stat-card .stat-value { font-size: 2rem; font-weight: 700; color: var(--gx-primary); }
+.stat-card .stat-label { font-size: 0.75rem; color: var(--gx-text-muted); margin-top: 0.25rem; }
+
+/* Icon */
+.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

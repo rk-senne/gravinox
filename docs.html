@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gravinox — Documentation</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.4/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  <style>
+    /* Doc viewer layout */
+    .docs-sidebar { width: 260px; }
+    .docs-content { max-width: 860px; }
+
+    /* Markdown rendered styles */
+    .prose h1 { font-size: 2rem; font-weight: 700; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-border); }
+    .prose h2 { font-size: 1.5rem; font-weight: 600; margin: 1.75rem 0 0.75rem; }
+    .prose h3 { font-size: 1.15rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+    .prose p { margin: 0.75rem 0; line-height: 1.7; }
+    .prose ul, .prose ol { margin: 0.75rem 0; padding-left: 1.5rem; }
+    .prose li { margin: 0.25rem 0; line-height: 1.6; }
+    .prose code { background: var(--color-background); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.85em; }
+    .prose pre { background: var(--color-background); border: 1px solid var(--color-border); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+    .prose pre code { background: none; padding: 0; }
+    .prose blockquote { border-left: 3px solid var(--color-primary-400); padding: 0.5rem 1rem; margin: 1rem 0; background: var(--color-primary-50); border-radius: 0 8px 8px 0; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; }
+    .prose th { background: var(--color-background); font-weight: 600; text-align: left; padding: 0.6rem 0.75rem; border: 1px solid var(--color-border); }
+    .prose td { padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); }
+    .prose tr:hover td { background: var(--color-background); }
+    .prose hr { border: none; border-top: 1px solid var(--color-border); margin: 2rem 0; }
+    .prose strong { font-weight: 600; }
+    .prose a { color: var(--color-primary-600); text-decoration: underline; }
+
+    /* Mermaid diagrams */
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+
+    /* Animations */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+    .animate-in { animation: fadeInUp 0.4s ease forwards; }
+    .doc-nav-item { animation: slideIn 0.3s ease forwards; opacity: 0; }
+    .doc-nav-item:nth-child(n) { animation-delay: calc(0.03s * var(--i, 1)); }
+
+    /* Active doc link */
+    .doc-link { transition: all 0.15s; }
+    .doc-link:hover { background: var(--color-background); }
+    .doc-link.active { background: var(--color-primary-50); color: var(--color-primary-700); border-left-color: var(--color-primary-600); }
+
+    /* Loading skeleton */
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .skeleton { background: linear-gradient(90deg, var(--color-border) 25%, var(--color-background) 50%, var(--color-border) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 4px; height: 1rem; margin: 0.75rem 0; }
+
+    /* Dark mode overrides for prose */
+    [data-theme="dark"] .prose blockquote { background: rgba(124, 58, 237, 0.1); }
+    [data-theme="dark"] .mermaid { filter: invert(1) hue-rotate(180deg); }
+  </style>
+</head>
+<body class="bg-background text-text min-h-screen flex font-sans">
+  <!-- Main Sidebar -->
+  <aside class="w-[var(--spacing-sidebar)] bg-surface border-r border-border flex flex-col fixed top-0 left-0 bottom-0 z-20">
+    <div class="px-6 py-5 border-b border-border">
+      <h1 class="text-xl font-bold text-primary-600 tracking-tight">Gravinox</h1>
+      <span class="text-xs text-text-muted">Content Management</span>
+    </div>
+    <nav class="flex-1 py-4">
+      <a href="index.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-transparent text-text-muted hover:bg-background hover:text-text transition-colors">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="pages.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-transparent text-text-muted hover:bg-background hover:text-text transition-colors">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Pages
+      </a>
+      <a href="builder.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-transparent text-text-muted hover:bg-background hover:text-text transition-colors">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        Page Builder
+      </a>
+      <a href="docs.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-primary-600 bg-primary-50 text-primary-700">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Docs
+      </a>
+      <a href="settings.html" class="flex items-center gap-3 px-6 py-2.5 text-sm font-medium border-l-3 border-transparent text-text-muted hover:bg-background hover:text-text transition-colors">
+        <svg class="w-[18px] h-[18px] stroke-current" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="px-6 py-4 border-t border-border">
+      <button onclick="toggleTheme()" class="text-xs text-text-muted hover:text-text cursor-pointer">Toggle Theme</button>
+    </div>
+  </aside>
+
+  <!-- Content Area -->
+  <div class="ml-[var(--spacing-sidebar)] flex-1 min-h-screen flex">
+    <!-- Docs Sidebar -->
+    <aside class="docs-sidebar w-[260px] bg-surface border-r border-border p-4 fixed top-0 bottom-0 left-[var(--spacing-sidebar)] overflow-y-auto">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3 px-3">Documentation</h2>
+      <nav id="docs-nav" class="space-y-1"></nav>
+    </aside>
+
+    <!-- Doc Content -->
+    <main class="ml-[260px] flex-1 p-8 overflow-y-auto">
+      <div id="doc-content" class="docs-content prose animate-in">
+        <div class="skeleton" style="width:60%;height:2rem;"></div>
+        <div class="skeleton" style="width:100%;"></div>
+        <div class="skeleton" style="width:90%;"></div>
+        <div class="skeleton" style="width:95%;"></div>
+        <div class="skeleton" style="width:80%;"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    const docs = [
+      { id: 'spec', title: 'Spec & Roadmap', file: 'docs/SPEC_AND_ROADMAP.md', icon: '📋' },
+      { id: 'stack', title: 'Tech Stack', file: 'docs/TECH_STACK.md', icon: '🔧' },
+      { id: 'git', title: 'Version Control', file: 'docs/VERSION_CONTROL.md', icon: '🌿' },
+      { id: 'content', title: 'Content Model', file: 'docs/CONTENT_MODEL.md', icon: '📐' },
+      { id: 'api', title: 'API Specification', file: 'docs/API_SPECIFICATION.md', icon: '🔌' },
+      { id: 'security', title: 'Security', file: 'docs/SECURITY.md', icon: '🔒' },
+      { id: 'components', title: 'Component Catalog', file: 'docs/COMPONENT_CATALOG.md', icon: '🧩' },
+      { id: 'testing', title: 'Testing Strategy', file: 'docs/TESTING_STRATEGY.md', icon: '🧪' },
+      { id: 'business', title: 'Business Analysis', file: 'docs/BUSINESS_ANALYSIS.md', icon: '💼' },
+      { id: 'ux', title: 'UX/UI Design', file: 'docs/UX_UI_DESIGN.md', icon: '🎨' },
+      { id: 'tech', title: 'Technical Plan', file: 'docs/TECHNICAL_PLAN.md', icon: '⚙️' },
+      { id: 'arch', title: 'System Architecture', file: 'docs/SYSTEM_ARCHITECTURE.md', icon: '🏗️' },
+      { id: 'env', title: 'Environment & Scaling', file: 'docs/ENVIRONMENT_ARCHITECTURE.md', icon: '🌍' },
+      { id: 'seo', title: 'SEO Strategy', file: 'docs/SEO_STRATEGY.md', icon: '🔍' },
+      { id: 'perf', title: 'Performance', file: 'docs/PERFORMANCE.md', icon: '⚡' },
+      { id: 'a11y', title: 'Accessibility', file: 'docs/ACCESSIBILITY.md', icon: '♿' },
+      { id: 'i18n', title: 'Internationalization', file: 'docs/I18N.md', icon: '🌐' },
+      { id: 'plugins', title: 'Plugin Architecture', file: 'docs/PLUGIN_ARCHITECTURE.md', icon: '🧱' },
+      { id: 'decisions', title: 'Decision Log', file: 'docs/DECISIONS.md', icon: '📝' },
+    ];
+
+    // Build nav
+    const nav = document.getElementById('docs-nav');
+    docs.forEach((doc, i) => {
+      const a = document.createElement('a');
+      a.href = '#' + doc.id;
+      a.className = 'doc-link doc-nav-item flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-text-muted border-l-3 border-transparent cursor-pointer';
+      a.style.animationDelay = (0.03 * (i + 1)) + 's';
+      a.innerHTML = `<span>${doc.icon}</span> ${doc.title}`;
+      a.onclick = (e) => { e.preventDefault(); loadDoc(doc.id); };
+      nav.appendChild(a);
+    });
+
+    // Custom renderer to handle mermaid code blocks
+    const renderer = new marked.Renderer();
+    const originalCode = renderer.code;
+    renderer.code = function({ text, lang }) {
+      if (lang === 'mermaid') {
+        return `<div class="mermaid">${text}</div>`;
+      }
+      // Convert ASCII diagrams to mermaid where possible, otherwise render as code
+      return `<pre><code class="language-${lang || ''}">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre>`;
+    };
+    marked.setOptions({ renderer, breaks: false, gfm: true });
+
+    // Inject mermaid diagrams into docs that have ASCII art
+    function enhanceWithDiagrams(content, docId) {
+      if (docId === 'content') {
+        content += `\n\n## Entity Relationship Diagram\n\n\`\`\`mermaid\nerDiagram\n    Site ||--o{ Page : contains\n    Site ||--o{ Media : stores\n    Site ||--o{ Menu : has\n    Page ||--o{ PageVersion : versions\n    Page ||--o{ Section : contains\n    Section ||--o{ Component : contains\n    Component }o--o| Media : references\n    User ||--o{ PageVersion : creates\n    Organization ||--o{ Site : owns\n    Organization ||--o{ User : members\n\`\`\`\n`;
+      }
+      if (docId === 'api') {
+        content += `\n\n## API Request Flow\n\n\`\`\`mermaid\nsequenceDiagram\n    participant C as Client\n    participant GW as API Gateway\n    participant Auth as Auth Check\n    participant API as Fastify API\n    participant DB as PostgreSQL\n    participant Cache as Redis\n    C->>GW: Request + Auth Header\n    GW->>Auth: Validate session/token\n    Auth->>Cache: Check session\n    Cache-->>Auth: Session data\n    Auth-->>GW: Authorized\n    GW->>API: Forward request\n    API->>DB: Query\n    DB-->>API: Result\n    API-->>C: JSON Response\n\`\`\`\n`;
+      }
+      if (docId === 'security') {
+        content += `\n\n## Auth Flow Diagram\n\n\`\`\`mermaid\nflowchart TD\n    A[User] --> B{Auth Method?}\n    B -->|Email/Pass| C[Validate Credentials]\n    B -->|OAuth| D[Redirect to Provider]\n    B -->|API Key| E[Validate Key Hash]\n    C --> F{Valid?}\n    D --> G[Callback + Token Exchange]\n    E --> H{Valid?}\n    F -->|Yes| I[Create Session in Redis]\n    F -->|No| J[401 + Rate Limit Check]\n    G --> I\n    H -->|Yes| K[Attach Permissions]\n    H -->|No| J\n    I --> L[Set HttpOnly Cookie]\n    K --> M[Process Request]\n    L --> M\n\`\`\`\n`;
+      }
+      if (docId === 'plugins') {
+        content += `\n\n## Plugin Lifecycle\n\n\`\`\`mermaid\nstateDiagram-v2\n    [*] --> Installed: npm install\n    Installed --> Configured: Admin sets settings\n    Configured --> Enabled: Admin enables\n    Enabled --> Running: Hooks attached\n    Running --> Disabled: Admin disables\n    Disabled --> Enabled: Re-enable\n    Disabled --> Uninstalled: Admin removes\n    Uninstalled --> [*]\n    Running --> Running: Hook invocations\n\`\`\`\n`;
+      }
+      if (docId === 'arch') {
+        // Add system topology mermaid diagram
+        content += `\n\n## System Topology Diagram\n\n\`\`\`mermaid\ngraph TD\n    CDN[CDN / Edge Layer] --> LB[Load Balancer]\n    LB --> Admin[Admin App - SvelteKit]\n    LB --> Delivery[Content Delivery API]\n    Admin --> GW[API Gateway]\n    Delivery --> GW\n    GW --> CMS[CMS Core]\n    GW --> PB[Page Builder]\n    GW --> Media[Media Service]\n    GW --> Auth[Auth Service]\n    GW --> Render[Site Renderer]\n    GW --> Analytics[Analytics]\n    CMS --> DB[(PostgreSQL)]\n    PB --> DB\n    Media --> S3[(S3 Storage)]\n    Auth --> Redis[(Redis)]\n    Render --> CDN\n    Analytics --> DB\n\`\`\`\n`;
+      }
+      if (docId === 'stack') {
+        content += `\n\n## Stack Architecture Diagram\n\n\`\`\`mermaid\ngraph LR\n    subgraph Frontend\n        TW[Tailwind CSS] --> Vite\n        Alpine[Alpine.js] --> Vite\n        Svelte[SvelteKit] -.-> Vite\n    end\n    subgraph Backend\n        Fastify --> Drizzle[Drizzle ORM]\n        Fastify --> Mercurius[GraphQL]\n        Fastify --> BullMQ[Job Queue]\n    end\n    subgraph Data\n        Drizzle --> PG[(PostgreSQL)]\n        Fastify --> Redis[(Redis)]\n        Fastify --> Meili[Meilisearch]\n        Fastify --> S3[(Cloudflare R2)]\n    end\n    subgraph Infra\n        Docker --> K8s[Kubernetes]\n        K8s --> CF[Cloudflare CDN]\n    end\n    Vite --> Fastify\n    BullMQ --> Redis\n\`\`\`\n`;
+      }
+      if (docId === 'git') {
+        content += `\n\n## Git Workflow Diagram\n\n\`\`\`mermaid\ngitGraph\n    commit id: "init"\n    commit id: "v0.1.0"\n    branch feature/page-builder\n    commit id: "add dnd"\n    commit id: "add tests"\n    checkout main\n    merge feature/page-builder id: "squash merge"\n    commit id: "v0.2.0" tag: "v0.2.0"\n    branch feature/media-upload\n    commit id: "upload logic"\n    checkout main\n    branch fix/dashboard-crash\n    commit id: "null check"\n    checkout main\n    merge fix/dashboard-crash id: "hotfix"\n    commit id: "v0.2.1" tag: "v0.2.1"\n    merge feature/media-upload id: "merge media"\n    commit id: "v0.3.0" tag: "v0.3.0"\n\`\`\`\n\n## PR & Deploy Pipeline\n\n\`\`\`mermaid\nflowchart LR\n    A[Push Branch] --> B[Open PR]\n    B --> C{CI Passes?}\n    C -->|No| D[Fix Issues]\n    D --> B\n    C -->|Yes| E[Code Review]\n    E --> F{Approved?}\n    F -->|No| D\n    F -->|Yes| G[Squash Merge]\n    G --> H[Auto Deploy Staging]\n    H --> I[Manual Approval]\n    I --> J[Deploy Production]\n\`\`\`\n`;
+      }
+      if (docId === 'spec') {
+        content += `\n\n## Phase Timeline\n\n\`\`\`mermaid\ngantt\n    title Gravinox Roadmap\n    dateFormat YYYY-MM\n    section Phase 1 - Foundation\n    Tailwind + Components    :2026-05, 2026-07\n    Page Builder MVP         :2026-06, 2026-09\n    Backend API              :2026-07, 2026-10\n    section Phase 2 - Growth\n    Marketplace              :2027-01, 2027-04\n    Collaboration            :2027-02, 2027-05\n    Integrations             :2027-03, 2027-06\n    section Phase 3 - Scale\n    Headless API             :2027-06, 2027-09\n    Plugin System            :2027-07, 2027-11\n    E-commerce               :2027-09, 2028-01\n    section Phase 4 - Enterprise\n    SSO + Compliance         :2028-01, 2028-06\n    Audit + SLA              :2028-03, 2028-08\n    section Phase 5 - Platform\n    App Store + AI           :2028-09, 2029-03\n\`\`\`\n`;
+      }
+      if (docId === 'tech') {
+        content += `\n\n## Data Flow Diagram\n\n\`\`\`mermaid\nflowchart LR\n    User([User]) --> Browser\n    Browser --> Vite[Vite Dev Server]\n    Vite --> TW[Tailwind CSS]\n    Vite --> HTML[HTML Pages]\n    Browser --> API[Fastify API]\n    API --> PG[(PostgreSQL)]\n    API --> Redis[(Redis Cache)]\n    API --> S3[(S3 Media)]\n    API --> Search[Meilisearch]\n\`\`\`\n`;
+      }
+      if (docId === 'business') {
+        content += `\n\n## Revenue Growth Projection\n\n\`\`\`mermaid\nxychart-beta\n    title "ARR Growth Projection"\n    x-axis ["Y1", "Y2", "Y3", "Y4", "Y5"]\n    y-axis "ARR ($M)" 0 --> 55\n    bar [0.5, 3, 12, 30, 50]\n\`\`\`\n`;
+      }
+      if (docId === 'ux') {
+        content += `\n\n## Page Builder User Flow\n\n\`\`\`mermaid\nflowchart TD\n    A[Open Builder] --> B{New or Existing?}\n    B -->|New| C[Choose Template]\n    B -->|Existing| D[Load Page]\n    C --> E[Enter Canvas]\n    D --> E\n    E --> F[Add/Edit Sections]\n    F --> G[Configure Properties]\n    G --> H[Preview]\n    H --> I{Satisfied?}\n    I -->|No| F\n    I -->|Yes| J[Publish]\n    J --> K[Live on CDN]\n\`\`\`\n`;
+      }
+      if (docId === 'env') {
+        content += `\n\n## Scaling Stages Overview\n\n\`\`\`mermaid\nflowchart LR\n    S0[Stage 0\\nSolo Dev\\n$0/mo] --> S1[Stage 1\\nMVP\\n$40-80/mo]\n    S1 --> S2[Stage 2\\nGrowth\\n$300-500/mo]\n    S2 --> S3[Stage 3\\nScale\\n$1.5-3K/mo]\n    S3 --> S4[Stage 4\\nEnterprise\\n$8-15K/mo]\n    S4 --> S5[Stage 5\\nPlatform\\n$40-80K/mo]\n\`\`\`\n\n## Architecture Evolution\n\n\`\`\`mermaid\nflowchart TD\n    subgraph Stage 1-2\n        A[Modular Monolith] --> B[Single Server]\n        B --> C[(PostgreSQL)]\n    end\n    subgraph Stage 3\n        D[Modular Monolith] --> E[Kubernetes Cluster]\n        E --> F[(Managed DB + Redis)]\n    end\n    subgraph Stage 4-5\n        G[Microservices] --> H[Multi-Region K8s]\n        H --> I[(Distributed Data Layer)]\n        H --> J[Edge Compute]\n    end\n    A -.->|Extract services| D\n    D -.->|Multi-region| G\n\`\`\`\n`;
+      }
+      return content;
+    }
+
+    async function loadDoc(id) {
+      const doc = docs.find(d => d.id === id);
+      if (!doc) return;
+
+      // Update nav active state
+      document.querySelectorAll('.doc-link').forEach(el => el.classList.remove('active'));
+      document.querySelector(`[href="#${id}"]`).classList.add('active');
+
+      // Show loading
+      const container = document.getElementById('doc-content');
+      container.innerHTML = '<div class="skeleton" style="width:60%;height:2rem;"></div><div class="skeleton"></div><div class="skeleton" style="width:90%;"></div>';
+      container.classList.remove('animate-in');
+
+      try {
+        const res = await fetch('/' + doc.file);
+        let md = await res.text();
+        md = enhanceWithDiagrams(md, id);
+        container.innerHTML = marked.parse(md);
+        container.classList.add('animate-in');
+
+        // Render mermaid diagrams
+        if (container.querySelector('.mermaid')) {
+          mermaid.initialize({ startOnLoad: false, theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default' });
+          await mermaid.run({ nodes: container.querySelectorAll('.mermaid') });
+        }
+      } catch (e) {
+        container.innerHTML = `<p class="text-error">Failed to load document: ${e.message}</p>`;
+      }
+
+      // Update URL hash
+      history.replaceState(null, '', '#' + id);
+    }
+
+    // Load from hash or default
+    const initial = location.hash.slice(1) || 'spec';
+    loadDoc(initial);
+  </script>
+</body>
+</html>
